@@ -3,6 +3,7 @@
 import { chromium } from '@playwright/test';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { SERIES, sessions } from '../src/data/sessions.ts';
 
 const root = new URL('../', import.meta.url).pathname;
 const require = createRequire(import.meta.url);
@@ -11,23 +12,46 @@ const fraunces = font('@fontsource-variable/fraunces/files/fraunces-latin-opsz-n
 const frauncesItalic = font('@fontsource-variable/fraunces/files/fraunces-latin-opsz-italic.woff2');
 const plex = font('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2');
 
+const berlinTimeFmt = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/Berlin',
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: false,
+});
+
+function berlinTime(startUtc) {
+  const m = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/.exec(startUtc);
+  if (!m) throw new Error(`Invalid startUtc: ${startUtc}`);
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]));
+  return berlinTimeFmt.format(d);
+}
+
+const sessionCards = sessions.map((s) => ({
+  num: String(s.number).padStart(2, '0'),
+  label: s.dateLabel,
+  time: berlinTime(s.startUtc),
+}));
+
+const sessionTag =
+  sessionCards.map((c) => `${c.label.toUpperCase()} ${c.time}`).join(' · ') + ' BERLIN TIME';
+
 const items = [
   { file: 'agentic-engineering', head: 'Ship software with coding agents', tag: 'AGENTIC ENGINEERING' },
   { file: 'ai-engineering', head: 'Build and evaluate LLM applications', tag: 'AI ENGINEERING' },
   { file: 'home', head: 'Live full-time courses in Berlin or online, starting April 2027', tag: 'APRIL 2027' },
   {
     file: 'sessions',
-    head: 'Hireable With AI',
-    tag: 'MONDAYS 23 NOV, 30 NOV, 7 DEC AT 17:00 BERLIN TIME',
-    dates: ['23 NOV', '30 NOV', '7 DEC'],
+    head: SERIES,
+    tag: sessionTag,
+    dates: sessionCards,
   },
 ];
 
 function dateCards(dates) {
   return dates
     .map(
-      (d, i) =>
-        `<div class="dc"><span>0${i + 1}</span><b>${d}</b><i>17:00</i></div>`,
+      (d) =>
+        `<div class="dc"><span>${d.num}</span><b>${d.label}</b><i>${d.time}</i></div>`,
     )
     .join('');
 }
@@ -53,10 +77,10 @@ em{font-style:italic;font-weight:400;color:#8ED8AD}
 .brand{font:500 28px F}
 .cap{font:500 12px M;letter-spacing:.06em;color:#8ED8AD;margin-top:16px;white-space:nowrap}
 .g{position:absolute;right:72px;bottom:64px;width:360px}
-.dcs{position:absolute;right:72px;bottom:64px;display:flex;flex-direction:column;gap:12px;width:300px}
+.dcs{position:absolute;right:72px;bottom:64px;display:flex;flex-direction:column;gap:12px;width:380px}
 .dc{border:2px solid #8ED8AD;padding:14px 18px;display:flex;align-items:baseline;gap:16px}
 .dc span{font:500 16px M;color:#8ED8AD}
-.dc b{font:500 34px F;flex:1}
+.dc b{font:500 30px F;flex:1;white-space:nowrap}
 .dc i{font:500 16px M;font-style:normal;color:#8ED8AD}
 </style>
 <div class=top>${i.tag}</div><h1>${i.head}</h1><div class=brand>DataTalks.Club Academy</div>
