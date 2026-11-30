@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { TRACKS, mockApi } from './helpers';
 
-const PAGES = ['', ...TRACKS.map((t) => `${t}/`), 'sessions/', 'sessions/materials/', 'privacy/', 'impressum/'];
+const PAGES = ['', ...TRACKS.map((t) => `${t}/`), 'sessions/', 'sessions/materials/', 'leitbild/', 'privacy/', 'impressum/'];
 
 test('7. no third-party requests, no cookies, empty storage', async ({ page, baseURL }) => {
   const origin = new URL(baseURL!).origin;
@@ -157,7 +157,7 @@ test('sitemap.xml and robots.txt list all public pages under the base path', asy
   const sitemapRes = await request.get('sitemap.xml');
   expect(sitemapRes.status()).toBe(200);
   const sitemap = await sitemapRes.text();
-  for (const p of ['', ...TRACKS.map((t) => `${t}/`), 'sessions/', 'bildungsgutschein/', 'privacy/', 'impressum/']) {
+  for (const p of ['', ...TRACKS.map((t) => `${t}/`), 'sessions/', 'bildungsgutschein/', 'leitbild/', 'privacy/', 'impressum/']) {
     expect(sitemap).toContain(`<loc>${origin}${path}${p}</loc>`);
   }
   expect(sitemap).not.toContain('/sessions/materials/');
@@ -201,4 +201,43 @@ test('German bildungsgutschein page returns 200 with self canonical and canonica
   const text = await page.locator('body').innerText();
   expect(text).toContain('Förderung per Bildungsgutschein (AZAV) in Kürze.');
   expect(text).toContain('DataTalks.Club Academy bietet zwei Vollzeit-Weiterbildungen auf Englisch');
+});
+
+test('Leitbild page returns 200, has official German text, marked English translation, signed PDF, and footer link', async ({
+  page,
+  request,
+  baseURL,
+}) => {
+  const { origin, pathname: path } = new URL(baseURL!);
+  await mockApi(page);
+  await page.goto('');
+  const footerLink = page.locator('footer').getByRole('link', { name: 'Leitbild / Quality', exact: true });
+  await expect(footerLink).toHaveAttribute('href', `${path}leitbild/`);
+  await footerLink.click();
+
+  await expect(page).toHaveURL(`${origin}${path}leitbild/`);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${origin}${path}leitbild/`);
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await expect(page.locator('h1')).toHaveText('Unternehmensleitbild');
+
+  const deText = await page.locator('#deutsch').innerText();
+  expect(deText).toContain('DataTalks.Club, Inhaber Alexey Grigorev — Anlage A zum QM-Handbuch');
+  expect(deText).toContain('Mit der DataTalks.Club Academy bieten wir geförderte berufliche Weiterbildung nach SGB III an.');
+  expect(deText).toContain('Wir versprechen keine Vermittlung, sondern beste Vorbereitung.');
+  expect(deText).toContain('Berlin, den 30.11.2026');
+  expect(deText).toContain('Alexey Grigorev, Inhaber');
+
+  const enSection = page.locator('#english');
+  await expect(enSection).toHaveAttribute('lang', 'en');
+  const enText = await enSection.innerText();
+  expect(enText).toContain('English translation (for information only).');
+  expect(enText).toContain('binding version');
+  expect(enText).toContain('Labor market integration is our goal.');
+
+  const pdfLink = page.locator(`a[href="${path}documents/leitbild-2026-11-30.pdf"]`).first();
+  await expect(pdfLink).toBeVisible();
+  const pdfRes = await request.get('documents/leitbild-2026-11-30.pdf');
+  expect(pdfRes.status()).toBe(200);
+  expect(pdfRes.headers()['content-type']).toContain('application/pdf');
 });
