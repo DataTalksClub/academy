@@ -10,6 +10,7 @@ export const GET: APIRoute = () => {
     '/sessions/ai-engineering-vs-agentic-engineering/',
     '/bildungsgutschein/',
     '/faq/',
+    '/leitbild/',
     '/privacy/',
     '/impressum/',
   ];

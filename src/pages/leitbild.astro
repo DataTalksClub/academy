@@ -1,0 +1,285 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { url } from '../lib';
+
+const pdfHref = url('/documents/leitbild-2026-11-30.pdf');
+---
+
+<Base
+  title="Unternehmensleitbild / Quality Mission Statement | DataTalks.Club Academy"
+  description="Unternehmensleitbild (AZAV Quality Mission Statement) der DataTalks.Club Academy, Version 1.0, Stand 30.11.2026 — deutsches Original und englische Übersetzung."
+  path="/leitbild/"
+  lang="de"
+>
+  <Header tagline={false} />
+  <main id="main" class="legal wrap leitbild">
+    <article id="deutsch" aria-labelledby="de-title">
+      <p class="mono leitbild__eyebrow">Qualität &amp; AZAV / Version 1.0, Stand 30.11.2026</p>
+      <h1 id="de-title">Unternehmensleitbild</h1>
+      <p class="leitbild__subtitle">
+        DataTalks.Club, Inhaber Alexey Grigorev — Anlage A zum QM-Handbuch
+      </p>
+
+      <div class="leitbild__actions">
+        <a class="btn btn--outline leitbild__btn" href={pdfHref}>
+          Unterzeichnetes PDF (30.11.2026)
+        </a>
+        <a class="btn btn--outline leitbild__btn" href="#english">
+          English translation ↓
+        </a>
+      </div>
+
+      <h2>Wer wir sind</h2>
+      <p>
+        DataTalks.Club ist eine Weiterbildungs- und Fachcommunity für Data, Machine Learning und
+        KI-Engineering mit Sitz in Berlin. Seit 2020 bringen wir Praktikerinnen und Praktiker
+        zusammen; seit 2021 haben wir mit kostenlosen Online-Kursen (Zoomcamps) und dem
+        Kohortenkurs AI Engineering Buildcamp tausende Menschen beim Lernen begleitet. Mit der
+        DataTalks.Club Academy bieten wir geförderte berufliche Weiterbildung nach SGB III an.
+      </p>
+
+      <h2>Für wen wir arbeiten</h2>
+      <ul>
+        <li>
+          <strong>Teilnehmende:</strong> Fachkräfte aus Softwareentwicklung und benachbarten
+          technischen Berufen, die arbeitslos oder von Arbeitslosigkeit bedroht sind und sich für
+          die Arbeit an KI-Anwendungen qualifizieren wollen.
+        </li>
+        <li>
+          <strong>Kostenträger:</strong> Agenturen für Arbeit und Jobcenter, die eine wirksame und
+          wirtschaftliche Weiterbildung erwarten.
+        </li>
+        <li>
+          <strong>Arbeitgeber:</strong> Unternehmen, die Fachkräfte suchen, die KI-Anwendungen bauen,
+          prüfen und betreiben können.
+        </li>
+      </ul>
+
+      <h2>Wofür wir stehen</h2>
+      <ol>
+        <li>
+          <strong>Eingliederung ist unser Ziel.</strong> Wir bereiten auf eine nachhaltige,
+          sozialversicherungspflichtige Beschäftigung oder tragfähige Selbständigkeit vor.
+          Bewerbungsaktivität, Portfolio und Interviewtraining sind von Anfang an Teil des
+          Unterrichts.
+        </li>
+        <li>
+          <strong>Wir lehren, was der Arbeitsmarkt verlangt.</strong> Inhalte und Werkzeuge leiten
+          wir aus Stellenanzeigen, Arbeitsmarktdaten und dem Austausch mit Unternehmen ab und prüfen
+          sie vor jeder Kohorte neu.
+        </li>
+        <li>
+          <strong>Lernen durch Tun.</strong> Unterricht findet live statt, in kleinen Gruppen und an
+          realistischen Projekten mit unmittelbarem Feedback.
+        </li>
+        <li>
+          <strong>Respekt vor Erwachsenen.</strong> Wir behandeln Teilnehmende als erfahrene
+          Fachleute, hören zu, begründen unsere Entscheidungen und gehen individuell auf
+          Vorkenntnisse und Lebenslagen ein. Wir versprechen keine Vermittlung, sondern beste
+          Vorbereitung.
+        </li>
+        <li>
+          <strong>Transparenz und Fairness.</strong> Bedingungen, Kosten und Bewertungsmaßstäbe sind
+          klar und schriftlich. Beschwerden sind willkommen und werden zügig bearbeitet.
+        </li>
+        <li>
+          <strong>Ständige Verbesserung.</strong> Wir messen Anwesenheit, Lernerfolg, Zufriedenheit
+          und Verbleib, werten die Ergebnisse jeder Kohorte aus und verbessern Kurs und Abläufe.
+        </li>
+      </ol>
+
+      <h2>Wie wir das Leitbild leben und überprüfen</h2>
+      <p>
+        Das Leitbild ist auf unserer Website veröffentlicht, wird Interessierten im
+        Beratungsgespräch ausgehändigt und ist Bestandteil der Einweisung aller Lehrkräfte. Die
+        Leitung überprüft es jährlich in der Managementbewertung sowie nach jeder Kohorte und passt
+        es bei Bedarf an.
+      </p>
+
+      <p class="leitbild__sign">
+        Berlin, den 30.11.2026<br />
+        Alexey Grigorev, Inhaber
+      </p>
+    </article>
+
+    <section id="english" lang="en" class="leitbild-en" aria-labelledby="en-title">
+      <p class="leitbild-en__notice">
+        <strong>English translation (for information only).</strong> The German original (<a href="#deutsch">Unternehmensleitbild</a>, signed 30.11.2026) is the binding version.
+      </p>
+
+      <p class="mono leitbild__eyebrow">Quality &amp; AZAV / Version 1.0, as of 30 November 2026</p>
+      <h2 id="en-title" class="leitbild-en__title">Mission Statement (Unternehmensleitbild)</h2>
+      <p class="leitbild__subtitle">
+        DataTalks.Club, Proprietor Alexey Grigorev — Annex A to the Quality Management Manual
+      </p>
+
+      <h3>Who we are</h3>
+      <p>
+        DataTalks.Club is a continuing education provider and professional community for data,
+        machine learning, and AI engineering based in Berlin. Since 2020 we have brought
+        practitioners together; since 2021 we have supported thousands of learners through free
+        online courses (Zoomcamps) and the cohort-based AI Engineering Buildcamp. Through
+        DataTalks.Club Academy, we offer publicly funded continuing vocational education under Book
+        III of the German Social Code (SGB III).
+      </p>
+
+      <h3>Who we work for</h3>
+      <ul>
+        <li>
+          <strong>Participants:</strong> Professionals from software development and related technical
+          fields who are unemployed or at risk of unemployment and want to qualify for work on AI
+          applications.
+        </li>
+        <li>
+          <strong>Funding bodies:</strong> Employment agencies (Agenturen für Arbeit) and job centers
+          (Jobcenter) that expect effective and economical continuing education.
+        </li>
+        <li>
+          <strong>Employers:</strong> Companies looking for professionals who can build, test, and
+          operate AI applications.
+        </li>
+      </ul>
+
+      <h3>What we stand for</h3>
+      <ol>
+        <li>
+          <strong>Labor market integration is our goal.</strong> We prepare participants for
+          sustainable employment subject to social insurance contributions or viable self-employment.
+          Job application activities, portfolio work, and interview training are part of the program
+          from the outset.
+        </li>
+        <li>
+          <strong>We teach what the labor market demands.</strong> We derive course content and tools
+          from job postings, labor market data, and exchange with companies, and review them before
+          each cohort.
+        </li>
+        <li>
+          <strong>Learning by doing.</strong> Instruction takes place live, in small groups, and on
+          realistic projects with direct feedback.
+        </li>
+        <li>
+          <strong>Respect for adult learners.</strong> We treat participants as experienced
+          professionals, listen, explain our decisions, and respond individually to prior knowledge
+          and personal circumstances. We do not promise job placement, but the best possible
+          preparation.
+        </li>
+        <li>
+          <strong>Transparency and fairness.</strong> Terms, costs, and assessment criteria are clear
+          and provided in writing. Complaints are welcome and are handled promptly.
+        </li>
+        <li>
+          <strong>Continuous improvement.</strong> We measure attendance, learning outcomes,
+          participant satisfaction, and post-program outcomes, evaluate the results of each cohort,
+          and improve the course and our processes.
+        </li>
+      </ol>
+
+      <h3>How we put this mission statement into practice and review it</h3>
+      <p>
+        This mission statement is published on our website, handed out to prospective participants
+        during the advisory consultation, and forms part of the onboarding of all instructors.
+        Management reviews it annually in the management review as well as after each cohort and
+        updates it as needed.
+      </p>
+
+      <p class="leitbild__sign">
+        Berlin, 30 November 2026<br />
+        Alexey Grigorev, Proprietor (Inhaber)
+      </p>
+
+      <p class="leitbild-en__pdf">
+        <a href={pdfHref}>Download signed German original (PDF, 30.11.2026)</a>
+      </p>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .leitbild h1 {
+    font-size: clamp(1.75rem, 5vw, 3.4rem);
+    margin-bottom: 12px;
+    hyphens: auto;
+  }
+  .leitbild__eyebrow {
+    margin: 0 0 12px;
+    color: var(--ink-2);
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .leitbild__subtitle {
+    margin: 0 0 24px;
+    color: var(--ink-2);
+    font-weight: 600;
+  }
+  .leitbild__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 0 32px;
+  }
+  .leitbild__btn {
+    min-height: 44px;
+    padding: 8px 18px;
+    font-size: 0.9375rem;
+    white-space: normal;
+    text-align: center;
+    max-width: 100%;
+    color: var(--black);
+    text-decoration: none;
+  }
+  .leitbild ul,
+  .leitbild ol {
+    max-width: 40rem;
+    padding-left: 1.4rem;
+    margin: 12px 0;
+  }
+  .leitbild li + li {
+    margin-top: 10px;
+  }
+  .leitbild__sign {
+    margin-top: 28px;
+    font-weight: 600;
+  }
+  .leitbild-en {
+    margin-top: 64px;
+    padding: 20px;
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    max-width: 46rem;
+  }
+  .leitbild-en__notice {
+    margin: 0 0 24px;
+    padding: 12px 16px;
+    background: var(--tint-yellow);
+    border: var(--border);
+    border-radius: 8px;
+    max-width: none;
+  }
+  .leitbild-en__title {
+    margin: 0 0 12px;
+    padding-top: 0;
+    border-top: 0;
+    font-size: clamp(1.5rem, 3.6vw, 2.25rem);
+    line-height: 1.08;
+  }
+  .leitbild-en h3 {
+    font-size: 1.25rem;
+    margin: 32px 0 10px;
+    padding-top: 20px;
+    border-top: var(--border);
+  }
+  .leitbild-en__pdf {
+    margin-top: 20px;
+    margin-bottom: 0;
+  }
+  @media (min-width: 768px) {
+    .leitbild-en {
+      padding: 32px;
+    }
+  }
+</style>
