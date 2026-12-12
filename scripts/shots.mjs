@@ -6,7 +6,7 @@ import { mkdirSync } from 'node:fs';
 const base = process.argv[2] || 'http://localhost:4321/';
 const out = new URL('../.screenshots/', import.meta.url).pathname;
 mkdirSync(out, { recursive: true });
-const pages = { home: '', agentic: 'agentic-engineering/', ai: 'ai-engineering/', privacy: 'privacy/', impressum: 'impressum/' };
+const pages = { home: '', agentic: 'agentic-engineering/', ai: 'ai-engineering/', leitbild: 'leitbild/', privacy: 'privacy/', impressum: 'impressum/' };
 const sizes = { m: { width: 390, height: 844 }, d: { width: 1440, height: 900 } };
 const browser = await chromium.launch();
 
