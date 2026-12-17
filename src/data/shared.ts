@@ -132,7 +132,7 @@ export const home = {
   metaDescription:
     'Full-time AI Engineering for experienced developers in Germany. Live online in English from April 2027, with projects and interview practice.',
   headline: 'AI Engineering',
-  lead: 'The full-time program is for experienced developers in Germany. You’ll build applications with LLMs and prepare for AI engineering interviews.',
+  lead: "You already write software. In this full-time course for experienced developers in Germany, you'll build LLM apps and practice AI engineering interviews.",
   // December 13 schedule decision, corroborated in session 3.
   facts: [
     { label: 'Start', value: '5 April 2027' },

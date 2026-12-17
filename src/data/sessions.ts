@@ -75,6 +75,7 @@ export const sessions: Session[] = [
       "Agentic engineering is using tools like Claude Code or Cursor to write most of the code, while you decide what to build and check the result.\n\nIn the first 15 to 20 minutes I'll explain:\n\n- how my work changed since I started using agents\n- what I still do myself and where agents make mistakes\n- what companies expect from developers who use them\n- how to get a Bildungsgutschein for your training\n\nThen I'll answer your questions.",
     zoomUrl: 'https://us06web.zoom.us/j/86910927132?pwd=kBoaU0pv5ATHmXH5sEyA1k1VMqPdPJ.1',
     meetupUrl: 'https://www.meetup.com/berlin-datatalks-club/events/317427748/',
+    recording: 'https://www.youtube.com/watch?v=IRO1RnV5l-c',
     recap: { label: 'Read the recap and answers', path: '/sessions/how-i-build-software-with-coding-agents/' },
   },
   {

@@ -1,43 +1,41 @@
 ---
-description: 'Alexey Grigorev demonstrates how he uses Claude Code and other coding agents to turn a family shopping list idea into a specification and a prototype.'
-lead: 'On 30 November 2026 I used an idea for a family shopping list to show how I work with coding agents. I had a specification by the end of the demo and spent the rest of the session answering questions.'
+description: 'A family shopping list, a Markdown spec and a prototype. How I used Claude Code and Codex on 30 November.'
+lead: 'I used a shopping list for my example on 30 November 2026. Everyone at home needed to be able to add things to it while I was at the shop.'
 published: '2026-11-30'
 publishedLabel: '30 November 2026'
 ---
 
-## From an idea to a specification
+## The shopping list
 
-Suppose I’m already at the shop and my family wants me to buy something. I wanted them to be able to add it to the list right then. I asked ChatGPT to ask me one short question at a time. We talked about whether to have a list for each trip and whether to let people dictate items. I saved the requirements in Markdown.
+I started in ChatGPT and asked for one short question at a time. Should we keep the list or start a new one every trip? Do we want to speak the item into the phone? Once I could answer those questions I saved the requirements in Markdown and opened the file in Claude Code.
 
-I gave the specification to a coding agent. I thought serverless made sense for a family app because we’d only use it on shopping trips. For a service that people use all day I usually keep a server running. I also asked for a front end with sample data so I could try adding items before connecting it to a backend.
+I don't need a server running all day for this list. I would keep one running for an app people use all day. I asked for a front end with sample data so I could try it before connecting it to the backend. Claude Code was running slowly, so I tried the same file in Codex.
 
-## When I add agent roles
+## What happens after the prototype
 
-Once I have a working version, I can ask a product agent to write a feature spec. An engineering agent implements it and a different agent checks it. On some projects I add an on-call agent to check deployments.
-
-Claude Code slowed down during the demo, so I opened Codex and gave it the same Markdown file.
+I usually try it myself first. When I have something I can use, I may put one agent on the spec and another on the implementation. I use a separate agent to check the work, and sometimes one to check a deployment.
 
 ## Questions from the session
 
 ### How do I start when my app has a large scope and the backlog is vague?
 
-I start with a page that lists the main parts of the product. Then I write a separate spec for each part. I try the interface because I often find things I want to change once I can actually use it.
+Start with a page that lists the parts of the app. Write a spec for one part at a time. Try the prototype before you decide which details should go in the backlog.
 
 ### Do you give the coding agent the specification at the start?
 
-I do. I save the product requirements and give the file to the coding agent. I try the first interface and tell the agent which steps I expected to work differently.
+I give the agent the file before it starts. When I can use the interface I go through the steps and tell it what I'd change.
 
 ### Which tools gave you the most usage for the money?
 
-At the time I was getting a lot of use out of Claude Code and OpenCode Go. I’ve hit usage limits with several providers, so I keep the spec where any agent can read it. I haven’t tried the Claude desktop app. I usually run agents on a remote machine so they can keep going when I close my laptop.
+At the time I was using Claude Code and OpenCode Go a lot. I've hit the usage limit with several tools, which is one reason I keep the spec in a file. I've never tried Claude's desktop app. I usually run agents on a remote machine and can close my laptop while they work.
 
 ### What would an engineering team look like if agents keep improving?
 
-I think teams could get smaller. They still need developers who can work out what to build and check whether it helps the person asking for it.
+I think there could be fewer people on a team. Someone still has to work out what people need and try the result before it goes out.
 
 ### How would you build a transport management product with an agent?
 
-If you know the field, put that knowledge into the specification and check the prototype against real tasks. If you need help with the domain, work with someone who understands it. Ask them to help write the requirements and try the interface before you finish the implementation.
+If you already work in transport, describe the tasks you do there and try them in the prototype. Otherwise find someone who works in transport and ask them to help write the spec and try the interface.
 
 ### Could someone join the Academy without a Bildungsgutschein?
 

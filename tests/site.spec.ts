@@ -183,7 +183,7 @@ test('home waitlist requires payment plan, submits full-time AI Engineering, and
   const api = await mockApi(page);
   await page.goto('');
   await expect(page.locator('#facts')).toContainText('5 April 2027');
-  await expect(page.locator('#funding')).toContainText('only program designed for Germany’s Bildungsgutschein training voucher');
+  await expect(page.locator('#funding')).toContainText('only program designed for the Bildungsgutschein');
   await expect(page.locator('[name=program]')).toHaveCount(0);
   await expect(page.getByRole('link', { name: /My courses on Maven/ })).toHaveCount(0);
   await page.fill('#email-hero', 'dev+test@dtcdev.click');
