@@ -1,0 +1,37 @@
+---
+import SessionRecap from '../../components/SessionRecap.astro';
+import * as recap2 from '../../data/recap-session-2.md';
+import * as recap3 from '../../data/recap-session-3.md';
+import { sessions } from '../../data/sessions';
+
+export function getStaticPaths() {
+  const sources = [recap2, recap3];
+  return sessions.slice(1).flatMap((session, index) =>
+    session.recap ? [{
+      params: { recap: session.recap.path.split('/')[2] },
+      props: { session, path: session.recap.path, source: sources[index] },
+    }] : [],
+  );
+}
+
+const { session, path, source } = Astro.props;
+const heading = session.title;
+const page = {
+  title: `${heading} | Hireable With AI recap`,
+  heading,
+  description: String(source.frontmatter.description),
+  lead: String(source.frontmatter.lead),
+  eyebrow: `Hireable With AI, session ${session.number} recap`,
+  author: 'Alexey Grigorev',
+  published: String(source.frontmatter.published),
+  publishedLabel: String(source.frontmatter.publishedLabel),
+  related: [
+    { label: 'Hireable With AI sessions', href: '/sessions/' },
+    { label: 'DataTalks.Club Academy', href: '/' },
+  ],
+  joinHeading: 'Join the AI Engineering waitlist',
+  joinText: 'The full-time program is planned to start on 5 April 2027.',
+};
+---
+
+<SessionRecap path={path} page={page} content={await source.compiledContent()} recording={session.recording} />

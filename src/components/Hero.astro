@@ -14,9 +14,8 @@ interface Props {
   basis?: string;
   links?: { label: string; href: string }[];
   form?: boolean;
-  chooseProgram?: boolean;
 }
-const { eyebrow, headline, emphasis, lead, basis, links, form = true, chooseProgram = false } = Astro.props;
+const { eyebrow, headline, emphasis, lead, basis, links, form = true } = Astro.props;
 ---
 
 <section id="hero" class="hero" aria-labelledby="hero-title">
@@ -38,7 +37,7 @@ const { eyebrow, headline, emphasis, lead, basis, links, form = true, chooseProg
     {
       form && (
         <div class="hero__form">
-          <SignupForm id="hero" chooseProgram={chooseProgram} />
+          <SignupForm id="hero" />
           <p class="mono hero__honesty">{heroHonesty}</p>
         </div>
       )

@@ -6,7 +6,7 @@ test('home, course, sessions, and faq pages include expected JSON-LD and answer 
     {
       path: '.',
       types: ['Organization'],
-      snippet: 'DataTalks.Club Academy is a full-time live program in English for experienced developers in Germany',
+      snippet: 'The full-time program is for experienced developers in Germany',
     },
     {
       path: 'agentic-engineering/',

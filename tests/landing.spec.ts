@@ -155,7 +155,7 @@ test('/pv is skipped for automated browsers (navigator.webdriver)', async ({ pag
 test('UTM parameters are carried to internal links', async ({ page }) => {
   await mockApi(page);
   await page.goto('?utm_source=s&utm_campaign=c');
-  const href = await page.locator('main a.btn[href*="ai-engineering"]').getAttribute('href');
+  const href = await page.locator('main [data-track-click="ai-engineering"]').getAttribute('href');
   expect(href).toContain('utm_source=s');
   expect(href).toContain('utm_campaign=c');
 });

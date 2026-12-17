@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import SignupForm from '../../components/SignupForm.astro';
+import { home } from '../../data/shared';
+
+export function getStaticPaths() {
+  return home.planned.map((program) => ({ params: { program: program.slug }, props: { program } }));
+}
+
+const { program } = Astro.props;
+---
+
+<Base
+  title={`${program.name} waitlist | DataTalks.Club Academy`}
+  description={program.description}
+  path={`/program-updates/${program.slug}/`}
+  track={program.track}
+  noindex
+>
+  <Header cta={false} tagline={false} />
+  <main id="main" class="section">
+    <div class="wrap updates">
+      <div class="prose">
+        <h1>{program.name}</h1>
+        <p>{program.description}</p>
+        <p>This program is planned. Join the waitlist for updates.</p>
+      </div>
+      <SignupForm id="hero" plannedProgram={program.slug} />
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .updates {
+    display: grid;
+    align-items: start;
+    gap: 24px;
+  }
+  .updates h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+  }
+  @media (min-width: 768px) {
+    .updates {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 48px;
+    }
+  }
+</style>

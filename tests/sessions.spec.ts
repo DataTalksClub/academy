@@ -231,3 +231,26 @@ test('session 1 recap: linked from the sessions page, recording slot and slides'
   const sitemap = await (await request.get(`${baseURL}sitemap.xml`)).text();
   expect(sitemap).toContain('/sessions/ai-engineering-vs-agentic-engineering/</loc>');
 });
+
+test('sessions 2 and 3 have a readable recap from both the home and sessions pages', async ({ page }) => {
+  const recaps = [
+    { id: 'session-2', slug: 'how-i-build-software-with-coding-agents', heading: 'How I Build Software with Claude Code and Other Coding Agents' },
+    { id: 'session-3', slug: 'building-apps-on-top-of-llms', heading: 'AI Engineering for Experienced Developers: How to Build Apps on Top of LLMs' },
+  ];
+
+  for (const entry of ['', 'sessions/']) {
+    for (const recap of recaps) {
+      await page.goto(entry);
+      await page.locator(`[data-session-id="${recap.id}"]`).getByRole('link', { name: /Read the recap and answers/ }).click();
+      await expect(page).toHaveURL(new RegExp(`/sessions/${recap.slug}/$`));
+      await expect(page.locator('h1')).toHaveText(recap.heading);
+      await expect(page.getByRole('heading', { name: 'Questions from the session' })).toBeVisible();
+      await expect(page.locator('iframe')).toHaveCount(0);
+      if (recap.id === 'session-3') {
+        await expect(page.locator('[data-video-facade]')).toHaveAttribute('href', 'https://www.youtube.com/watch?v=GUH8kAU5MRs');
+      } else {
+        await expect(page.locator('[data-recording-pending]')).toBeVisible();
+      }
+    }
+  }
+});

@@ -56,7 +56,7 @@ export const syllabus = {
 export const funding = {
   heading: 'How Funding and the Bildungsgutschein Work',
   paragraphs: [
-    'Designed for Bildungsgutschein funding (AZAV), coming soon.',
+    'The program is designed for Bildungsgutschein funding (AZAV), and certification is coming soon.',
     'The voucher and the seat are separate decisions. The Agentur decides whether it pays, and I decide who is in the cohort.',
   ],
   linkLabel: 'How the Bildungsgutschein works (arbeitsagentur.de)',
@@ -128,12 +128,31 @@ export const form = {
 };
 
 export const home = {
-  metaTitle: 'DataTalks.Club Academy | Live Full-Time Courses with Alexey Grigorev',
+  metaTitle: 'AI Engineering for Experienced Developers | DataTalks.Club Academy',
   metaDescription:
-    'Full-time live programs in English for experienced developers in Germany: Agentic Engineering and AI Engineering. Designed for Bildungsgutschein funding (AZAV), coming soon.',
-  eyebrow: 'DataTalks.Club Academy',
-  headline: 'Live Full-Time Courses in Berlin or Online',
-  emphasis: '',
-  lead: "DataTalks.Club Academy is a full-time live program in English for experienced developers in Germany, taught by Alexey Grigorev, who has taught more than 100,000 students in DataTalks.Club courses. There are two programs, Agentic Engineering and AI Engineering, each 3 months, Monday to Friday, 09:00 to 16:30 Berlin time, in Berlin or live online, with 15 seats. Start: April 2027, and the programs are designed for Bildungsgutschein funding (AZAV), coming soon.",
-  cta: 'Read about the track',
+    'Full-time AI Engineering for experienced developers in Germany. Live online in English from April 2027, with projects and interview practice.',
+  headline: 'AI Engineering',
+  lead: 'The full-time program is for experienced developers in Germany. You’ll build applications with LLMs and prepare for AI engineering interviews.',
+  // December 13 schedule decision, corroborated in session 3.
+  facts: [
+    { label: 'Start', value: '5 April 2027' },
+    { label: 'End', value: '22 June 2027' },
+    { label: 'Format', value: 'Full-time, live online' },
+    { label: 'Duration', value: '54 teaching days' },
+    { label: 'Language', value: 'English' },
+  ],
+  planned: [
+    {
+      slug: 'agentic-engineering',
+      name: 'Agentic Engineering',
+      description: 'Write specifications, build with coding agents and test the software they produce.',
+      track: 'agentic-engineering',
+    },
+    {
+      slug: 'ai-engineering-part-time',
+      name: 'AI Engineering (Part-Time)',
+      description: 'A part-time course for employed developers who want to add LLM features to software.',
+      track: 'ai-engineering',
+    },
+  ],
 };

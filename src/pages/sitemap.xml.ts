@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { absoluteUrl } from '../lib';
+import { sessions } from '../data/sessions';
 import { tracks } from '../data/tracks';
 
 export const GET: APIRoute = () => {
@@ -7,7 +8,7 @@ export const GET: APIRoute = () => {
     '/',
     ...tracks.map((t) => `/${t.slug}/`),
     '/sessions/',
-    '/sessions/ai-engineering-vs-agentic-engineering/',
+    ...sessions.flatMap((session) => session.recap ? [session.recap.path] : []),
     '/bildungsgutschein/',
     '/faq/',
     '/privacy/',

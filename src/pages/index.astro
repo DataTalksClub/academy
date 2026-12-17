@@ -1,13 +1,15 @@
 ---
+import { Image } from 'astro:assets';
+import photo from '../assets/alexey.jpg';
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import FactsStrip from '../components/FactsStrip.astro';
 import Footer from '../components/Footer.astro';
 import SectionHead from '../components/SectionHead.astro';
-import { tracks } from '../data/tracks';
+import SignupForm from '../components/SignupForm.astro';
 import { home, funding } from '../data/shared';
+import { sessions } from '../data/sessions';
 import { url } from '../lib';
+
 const orgJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -15,69 +17,93 @@ const orgJsonLd = {
   url: 'https://datatalks.club',
   sameAs: [
     'https://x.com/DataTalksClub',
-    'https://www.linkedin.com/company/datatalks-club/',
+    'https://www.linkedin.com/company/datatalks-club',
     'https://www.youtube.com/@DataTalksClub',
     'https://github.com/DataTalksClub',
-    'https://datatalks.club/slack.html',
   ],
 };
 ---
 
-<Base title={home.metaTitle} description={home.metaDescription} path="/" ogImage="/og/home.png" jsonLd={orgJsonLd}>
-  <Header cta tagline />
+<Base title={home.metaTitle} description={home.metaDescription} path="/" ogImage="/og/home.png" jsonLd={orgJsonLd} track="ai-engineering">
+  <Header cta={false} tagline={false} />
   <main id="main">
-    <Hero
-      eyebrow={home.eyebrow}
-      headline={home.headline}
-      emphasis={home.emphasis}
-      lead={home.lead}
-      links={[
-        { label: 'Free sessions: Hireable With AI', href: url('/sessions/') },
-        { label: 'Bildungsgutschein (Deutsch)', href: url('/bildungsgutschein/') },
-      ]}
-      chooseProgram
-    />
-
-    <section id="tracks" class="section tracks-section" aria-label="Choose a track">
-      <div class="wrap">
-        <div class="tracks" data-tracks>
-          {
-            tracks.map((t) => (
-              <article class="panel" data-track-panel={t.slug}>
-                <h2>{t.name}</h2>
-                <p class="panel__headline">{t.headline}</p>
-                <ol class="panel__list">
-                  {[0, 2, 4].map((o, n) => (
-                    <li>
-                      <span class="mono">{String(n + 1).padStart(2, '0')}</span>
-                      <span>{t.outcomes[o]}</span>
-                    </li>
-                  ))}
-                </ol>
-                <a class="btn btn--green" href={url(`/${t.slug}/`)} data-track-click={t.slug}>
-                  Read about {t.name}
-                </a>
-              </article>
-            ))
-          }
+    <section id="hero" class="section home-hero" aria-labelledby="hero-title">
+      <div class="wrap home-hero__grid">
+        <div class="prose home-copy">
+          <h1 id="hero-title">{home.headline}</h1>
+          <p class="home-lead">{home.lead}</p>
+          <p>{funding.paragraphs[0]}</p>
         </div>
-        <script is:inline>
-          (function () {
-            var c = document.querySelector('[data-tracks]');
-            if (c && Math.random() < 0.5) c.appendChild(c.firstElementChild);
-          })();
-        </script>
+        <div class="home-signup"><SignupForm id="hero" /></div>
+        <p class="home-instructor">
+          <Image src={photo} alt="" width={48} height={48} />
+          <span>I’m Alexey Grigorev, founder of DataTalks.Club. I’ll teach the course live.</span>
+        </p>
       </div>
     </section>
 
-    <FactsStrip />
+    <section id="facts" class="home-facts" aria-label="Key facts">
+      <div class="wrap">
+        <dl>
+          {home.facts.map(({ label, value }) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
 
-    <section id="funding" class="section" aria-labelledby="funding-title">
+    <section id="tracks" class="section" aria-labelledby="tracks-heading">
       <div class="wrap split">
-        <SectionHead title={funding.heading} titleId="funding-title" />
-        <div class="split__body prose">
-          <p>{funding.paragraphs[0]}</p>
+        <SectionHead title="Projects and interview practice" titleId="tracks-heading" />
+        <div class="prose split__body">
+          <p>Build LLM applications with document search and tool calls. You’ll make an evaluation set, deploy an application and learn what to log so you can investigate failures.</p>
+          <p>Write Python during class to see how data moves through an application. Use coding agents on your projects and show what you built each week.</p>
+          <p>Apply for jobs and meet people in the field from the first week. Spend two weeks practicing interviews, including AI system design.</p>
+          <a class="home-link" href={url('/ai-engineering/')} data-track-click="ai-engineering">See the AI Engineering curriculum →</a>
         </div>
+      </div>
+    </section>
+
+    <section id="funding" class="section" aria-labelledby="funding-heading">
+      <div class="wrap split">
+        <SectionHead title="Funding" titleId="funding-heading" />
+        <div class="prose split__body">
+          <p>Full-time AI Engineering is the Academy’s only program designed for Germany’s Bildungsgutschein training voucher. Your adviser decides whether to approve funding for you.</p>
+          <a class="home-link" href={url('/bildungsgutschein/')}>Read the funding guide (Deutsch) →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="planned-programs" class="section" aria-labelledby="planned-heading">
+      <div class="wrap split">
+        <SectionHead title="Planned programs" titleId="planned-heading" />
+        <div class="home-rows split__body">
+          {home.planned.map((program) => (
+            <article>
+              <h3>{program.name}</h3>
+              <p>{program.description}</p>
+              <a class="home-link" href={url(`/program-updates/${program.slug}/`)} aria-label={`Join the waitlist for ${program.name}`}>Join the waitlist →</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="sessions" class="section" aria-labelledby="sessions-heading">
+      <div class="wrap split">
+        <SectionHead title="Hireable With AI session recaps" titleId="sessions-heading" />
+        <ol class="home-rows split__body">
+          {sessions.map((session) => session.recap && (
+            <li data-session-id={session.id}>
+              <p class="mono session-date">{session.weekdayDate}</p>
+              <h3>{session.title}</h3>
+              <a class="home-link" href={url(session.recap.path)} aria-label={`${session.recap.label} for ${session.title}`}>{session.recap.label} →</a>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   </main>
@@ -85,103 +111,95 @@ const orgJsonLd = {
 </Base>
 
 <style>
-  #funding {
-    background: var(--tint-coral);
+  .home-hero {
+    padding-block: 32px;
+    background: var(--tint-mint);
   }
-  .tracks-section {
-    border-top: 0;
-    padding-top: 56px;
-    padding-bottom: 0;
-  }
-  .tracks {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-  }
-  .panel {
-    --focus: var(--black);
-    display: flex;
-    flex-direction: column;
-    padding: 28px 22px;
-    border: var(--border);
-    border-radius: 14px;
-    box-shadow: var(--shadow);
-    background: var(--white);
-    color: var(--black);
-  }
-  .panel[data-track-panel='ai-engineering'] {
-    --focus: var(--yellow);
-    background: var(--blue);
-    color: var(--white);
-  }
-  .panel[data-track-panel='agentic-engineering'] {
-    background: var(--coral);
-  }
-  .panel h2 {
-    font-size: clamp(2.1rem, 4.2vw, 3.2rem);
-    line-height: 0.95;
-  }
-  .panel__headline {
-    align-self: flex-start;
-    margin: 18px 0 28px;
-    padding: 6px 12px;
-    background: var(--white);
-    color: var(--black);
-    border: var(--border);
-    border-radius: 8px;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 1.125rem;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
-  }
-  .panel__list {
-    list-style: none;
-    margin: 0 0 32px;
-    padding: 0;
+  .home-hero__grid {
     display: grid;
     gap: 16px;
+    align-items: start;
+    grid-template-areas: "copy" "form" "instructor";
   }
-  .panel__list li {
-    display: grid;
-    grid-template-columns: 3rem minmax(0, 1fr);
-    gap: 14px;
+  .home-copy {
+    grid-area: copy;
+  }
+  .home-signup {
+    grid-area: form;
+  }
+  .home-hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+  }
+  .home-instructor {
+    grid-area: instructor;
+    margin: 0;
+    display: flex;
     align-items: center;
-    font-size: 1rem;
-    line-height: 1.45;
-    font-weight: 500;
+    gap: 12px;
   }
-  .panel__list .mono {
-    display: grid;
-    place-items: center;
-    width: 3rem;
-    height: 3rem;
-    border: var(--border);
+  .home-instructor img {
     border-radius: 50%;
-    background: var(--yellow);
-    color: var(--black);
-    font-family: var(--display);
-    font-size: 1.125rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
   }
-  .panel .btn {
-    margin-top: auto;
-    align-self: flex-start;
-    white-space: normal;
-    text-align: center;
-    padding-block: 12px;
+  .home-lead {
+    max-width: 46ch;
+    font-size: 1.125rem;
+    line-height: 1.45;
+  }
+  .home-facts {
+    border-block: 1px solid var(--ink-2);
+  }
+  .home-facts dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 0;
+    padding-block: 24px;
+  }
+  .home-facts dd {
+    font-weight: 700;
+    margin: 4px 0 0;
+  }
+  .home-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .home-rows > * {
+    padding-block: 16px;
+    border-bottom: 1px solid var(--ink-2);
+  }
+  .home-rows > :first-child {
+    padding-top: 0;
+  }
+  .home-rows h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+  .home-rows p {
+    margin: 8px 0 0;
+  }
+  .home-rows .session-date {
+    margin: 0 0 8px;
+  }
+  .home-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--blue);
+    text-underline-offset: 4px;
   }
   @media (min-width: 768px) {
-    .tracks-section {
-      padding-block: 88px 0;
+    .home-hero {
+      padding-block: 64px;
     }
-    .tracks {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 36px;
+    .home-hero__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+      grid-template-areas: "copy form" "instructor form";
+      gap: 12px 48px;
     }
-    .panel {
-      padding: 40px 36px 36px;
+    .home-facts dl {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
   }
 </style>

@@ -58,26 +58,37 @@ test('9. nothing overflows horizontally at 390px', async ({ page, isMobile }) =>
   }
 });
 
-test('home page links to both landings and shows both tracks', async ({ page }) => {
-  await mockApi(page);
-  await page.goto('');
-  await expect(page.locator('[data-track-panel]')).toHaveCount(2);
-  for (const t of TRACKS) await expect(page.locator(`[data-track-panel=${t}] a.btn`)).toHaveAttribute('href', new RegExp(`${t}/`));
-});
-
-test('home page track click logs /click/<track> pv event with utms', async ({ page }) => {
+test('home page presents planned programs with waitlists and links to the full-time curriculum', async ({ page }) => {
   const api = await mockApi(page);
   await page.goto('?utm_source=meta&utm_medium=paid&utm_campaign=nov&utm_content=var1');
-  await page.locator('[data-track-click="agentic-engineering"]').click();
-  await expect(page).toHaveURL(/agentic-engineering\//);
-  const clickPv = api.pvs.find((r) => r.postDataJSON().page === '/click/agentic-engineering');
-  expect(clickPv).toBeTruthy();
-  expect(clickPv!.postDataJSON()).toMatchObject({
-    page: '/click/agentic-engineering',
+  const planned = page.locator('#planned-programs');
+  await expect(planned.getByRole('heading', { name: 'Agentic Engineering', exact: true })).toBeVisible();
+  await expect(planned.getByRole('heading', { name: 'AI Engineering (Part-Time)' })).toBeVisible();
+  await expect(planned.getByRole('link', { name: 'Join the waitlist for Agentic Engineering' })).toHaveAttribute(
+    'href', /program-updates\/agentic-engineering\//,
+  );
+  await page.locator('[data-track-click="ai-engineering"]').click();
+  await expect(page).toHaveURL(/ai-engineering\//);
+  expect(api.pvs.find((r) => r.postDataJSON().page === '/click/ai-engineering')?.postDataJSON()).toMatchObject({
     utm_source: 'meta',
     utm_medium: 'paid',
     utm_campaign: 'nov',
     utm_content: 'var1',
+  });
+});
+
+test('part-time waitlist submits interest by the existing program and campaign fields', async ({ page }) => {
+  const api = await mockApi(page);
+  await page.goto('');
+  await page.getByRole('link', { name: 'Join the waitlist for AI Engineering (Part-Time)' }).click();
+  await expect(page.getByRole('heading', { name: 'AI Engineering (Part-Time)' })).toBeVisible();
+  await expect(page.locator('[name=payment_plan]')).toHaveCount(0);
+  await page.fill('#email-hero', 'dev+test@dtcdev.click');
+  await page.click('#signup-hero button[type=submit]');
+  await expect(page.locator('#signup-hero [data-success]')).toBeVisible();
+  expect(api.signups[0].postDataJSON()).toMatchObject({
+    track: 'ai-engineering',
+    utm_content: 'ai-engineering-part-time',
   });
 });
 
@@ -168,12 +179,13 @@ test('sitemap.xml and robots.txt list all public pages under the base path', asy
   expect(robots).toContain(`Sitemap: ${origin}${path}sitemap.xml`);
 });
 
-test('home waitlist requires payment plan, submits chosen program, and canonical facts are visible', async ({ page }) => {
+test('home waitlist requires payment plan, submits full-time AI Engineering, and canonical facts are visible', async ({ page }) => {
   const api = await mockApi(page);
   await page.goto('');
-  await expect(page.locator('#facts')).toContainText('Start: April 2027');
-  await expect(page.locator('#funding')).toContainText('Designed for Bildungsgutschein funding (AZAV), coming soon.');
-  await page.selectOption('[name=program]', 'ai-engineering');
+  await expect(page.locator('#facts')).toContainText('5 April 2027');
+  await expect(page.locator('#funding')).toContainText('only program designed for Germany’s Bildungsgutschein training voucher');
+  await expect(page.locator('[name=program]')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /My courses on Maven/ })).toHaveCount(0);
   await page.fill('#email-hero', 'dev+test@dtcdev.click');
   await page.click('#signup-hero button[type=submit]');
   await expect(page.locator('#signup-hero [data-error=payment_plan]')).toBeVisible();

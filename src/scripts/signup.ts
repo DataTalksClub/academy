@@ -13,7 +13,7 @@ const TRACK_OPTION: Record<string, string> = {
 const SURVEY =
   'https://docs.google.com/forms/d/e/1FAIpQLSdl4f48ZsEV_9VBjUD8dHTHm9qMddnW75_2P7Uj5B6hC1IInQ/viewform?usp=pp_url';
 
-let track = document.body.dataset.track || '';
+const track = document.body.dataset.track || '';
 const $$ = <T extends HTMLElement>(sel: string, root: ParentNode = document) =>
   Array.from(root.querySelectorAll<T>(sel));
 
@@ -129,7 +129,7 @@ function showSuccess(from: HTMLElement) {
     const ok = $$('[data-success]', el)[0];
     ok.hidden = false;
     const survey = $$<HTMLAnchorElement>('[data-survey]', ok)[0];
-    survey.href =
+    if (survey) survey.href =
       SURVEY +
       '&entry.1984241375=' +
       encodeURIComponent(TRACK_OPTION[track] || '') +
@@ -187,13 +187,14 @@ for (const el of signups) {
     button.disabled = true;
     button.textContent = 'Joining…';
 
-    track = form.querySelector<HTMLSelectElement>('[name=program]')?.value || track;
+    const attribution = utm();
+    if (el.dataset.plannedProgram) attribution.utm_content = el.dataset.plannedProgram;
     const ok = await post('/signup', {
       email,
       name,
       track,
       payment_plan: paymentPlan,
-      ...utm(),
+      ...attribution,
       referrer: referrer(),
       page: pagePath(),
       lang: navigator.language,

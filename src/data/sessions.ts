@@ -32,6 +32,8 @@ export interface Session {
   heroTime?: string;
   /** iCalendar SEQUENCE; bump it whenever a published session's date or time changes. */
   sequence?: number;
+  /** Public YouTube URL, when the recording is available. */
+  recording?: string;
   /** The written recap of a session that has happened. */
   recap?: { label: string; path: string };
 }
@@ -73,6 +75,7 @@ export const sessions: Session[] = [
       "Agentic engineering is using tools like Claude Code or Cursor to write most of the code, while you decide what to build and check the result.\n\nIn the first 15 to 20 minutes I'll explain:\n\n- how my work changed since I started using agents\n- what I still do myself and where agents make mistakes\n- what companies expect from developers who use them\n- how to get a Bildungsgutschein for your training\n\nThen I'll answer your questions.",
     zoomUrl: 'https://us06web.zoom.us/j/86910927132?pwd=kBoaU0pv5ATHmXH5sEyA1k1VMqPdPJ.1',
     meetupUrl: 'https://www.meetup.com/berlin-datatalks-club/events/317427748/',
+    recap: { label: 'Read the recap and answers', path: '/sessions/how-i-build-software-with-coding-agents/' },
   },
   {
     id: 'session-3',
@@ -90,6 +93,8 @@ export const sessions: Session[] = [
       "AI engineering is building products that use LLMs, like chatbots, search over your company's documents or agents that do tasks for users.\n\nIn the first 15 to 20 minutes I'll explain:\n\n- what AI engineers build day to day\n- which skills from backend, frontend or data work you already have\n- what to learn first if you want to move into it\n- how to get a Bildungsgutschein for your training\n\nThen I'll answer your questions.",
     zoomUrl: 'https://us06web.zoom.us/j/89929618442?pwd=xjMMnER39hbJudSCMZ9bUXbCwvwrWI.1',
     meetupUrl: 'https://www.meetup.com/berlin-datatalks-club/events/317427758/',
+    recording: 'https://www.youtube.com/watch?v=GUH8kAU5MRs',
+    recap: { label: 'Read the recap and answers', path: '/sessions/building-apps-on-top-of-llms/' },
   },
 ];
 

@@ -3,20 +3,13 @@ import { url } from '../lib';
 import { form } from '../data/shared';
 interface Props {
   id: 'hero' | 'join';
-  chooseProgram?: boolean;
+  plannedProgram?: string;
 }
-const { id, chooseProgram = false } = Astro.props;
+const { id, plannedProgram } = Astro.props;
 ---
 
-<div class="signup card" id={`signup-${id}`} data-signup={id}>
+<div class="signup card" id={`signup-${id}`} data-signup={id} data-planned-program={plannedProgram}>
   <form class="signup__form" novalidate>
-    {chooseProgram && <div class="signup__field">
-      <label class="mono field-label" for={`program-${id}`}>Program</label>
-      <select class="input" id={`program-${id}`} name="program">
-        <option value="agentic-engineering">Agentic Engineering</option>
-        <option value="ai-engineering">AI Engineering</option>
-      </select>
-    </div>}
     <div class="signup__field">
       <label class="mono field-label" for={`name-${id}`}>{form.nameLabel}</label>
       <input
@@ -29,7 +22,7 @@ const { id, chooseProgram = false } = Astro.props;
         placeholder="Your name"
       />
     </div>
-    <div class="signup__field">
+    {!plannedProgram && <div class="signup__field">
       <label class="mono field-label" for={`payment-plan-${id}`}>How do you plan to pay?</label>
       <select
         class="input"
@@ -47,7 +40,7 @@ const { id, chooseProgram = false } = Astro.props;
       <p class="field-error mono" id={`payment-err-${id}`} data-error="payment_plan" hidden>
         Please choose how you plan to pay.
       </p>
-    </div>
+    </div>}
     <label class="mono field-label" for={`email-${id}`}>{form.label}</label>
     <div class="signup__row">
       <input
@@ -91,6 +84,7 @@ const { id, chooseProgram = false } = Astro.props;
       I sent a confirmation link to your email. Click it to confirm your spot on the waitlist.
     </p>
 
+    {!plannedProgram && <>
     <p class="mono label-green success__q">Quick questions (optional)</p>
     <div class="chips" role="group" aria-label="Where are you based?">
       <span class="chips__q">Where are you based?</span>
@@ -124,6 +118,7 @@ const { id, chooseProgram = false } = Astro.props;
 
     <p class="success__survey">I use the survey answers to shape the syllabus.</p>
     <a class="btn btn--outline" href="#" target="_blank" rel="noopener" data-survey>Take the survey</a>
+    </>}
   </div>
 </div>
 
